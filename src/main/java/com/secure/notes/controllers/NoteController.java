@@ -26,12 +26,10 @@ public class NoteController {
     }
 
     // ✅ Get all notes for a user
-    @GetMapping
+
+    @GetMapping("/api/notes")
     public List<Note> getNotes(@AuthenticationPrincipal UserDetails userDetails) {
-
-
-        String username= userDetails.getUsername();
-        System.out.println("USER DETAILS OF :" + username);
+        System.out.println("Authenticated user: " + userDetails.getUsername());
         return noteService.getNOtesForUser(userDetails.getUsername());
     }
 
